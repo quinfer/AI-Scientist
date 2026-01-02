@@ -1,0 +1,98 @@
+[
+  {
+    "Name": "goodman_bacon_composition",
+    "Title": "Extending Goodman-Bacon Decomposition to Account for Time-Varying Sample Composition",
+    "Experiment": "Implement the Goodman-Bacon (2021) decomposition that breaks TWFE into 2x2 DiD comparisons. Extend the decomposition to show which comparisons are contaminated by composition changes. Create a 'composition-adjusted' weight that accounts for entry/exit patterns. Test on all DGPs and show how the decomposition reveals bias sources.",
+    "Interestingness": 9,
+    "Feasibility": 7,
+    "Novelty": 9
+  },
+  {
+    "Name": "callaway_santanna_selection",
+    "Title": "Adapting Callaway-Sant'Anna Group-Time ATT Estimators for Administrative Selection",
+    "Experiment": "Implement the Callaway-Sant'Anna (2021) group-time ATT estimator. Modify the never-treated and not-yet-treated comparison groups to account for differential entry/exit. Develop a selection-corrected version using IPW for observation probability. Compare performance across DGPs.",
+    "Interestingness": 9,
+    "Feasibility": 6,
+    "Novelty": 8
+  },
+  {
+    "Name": "lee_bounds_panel",
+    "Title": "Lee (2009) Trimming Bounds Extended to Panel DiD Settings with Endogenous Attrition",
+    "Experiment": "Implement Lee (2009)-style trimming bounds for the panel DiD setting. Under monotonicity (treatment only increases or only decreases exit probability), derive sharp bounds on the ATT. Test bound width and coverage across DGPs with varying selection strength.",
+    "Interestingness": 8,
+    "Feasibility": 7,
+    "Novelty": 8
+  },
+  {
+    "Name": "parallel_trends_composition_confound",
+    "Title": "When Parallel Trends Tests Pass but Causal Inference Fails: Composition-Confounded Pre-Trends",
+    "Experiment": "Construct a DGP where standard pre-trend tests pass (pre-trends look parallel) but the estimated treatment effect is biased due to composition changes that accelerate post-treatment. Implement Roth (2022) pre-trends sensitivity analysis and show it fails to detect composition-driven bias. Propose a composition-aware pre-trends test.",
+    "Interestingness": 9,
+    "Feasibility": 7,
+    "Novelty": 9
+  },
+  {
+    "Name": "selection_dag_diagnostics",
+    "Title": "DAG-Based Diagnostics for Administrative Selection: When Does Conditioning on Observation Bias DiD?",
+    "Experiment": "Implement a Pearl-style DAG framework where administrative observation is a node. Derive graphical criteria (d-separation) for when conditioning on observation biases the treatment effect. Create diagnostic tools that test whether the data patterns are consistent with problematic DAG structures.",
+    "Interestingness": 9,
+    "Feasibility": 6,
+    "Novelty": 9
+  },
+  {
+    "Name": "heckman_twfe_correction",
+    "Title": "Heckman-Style Selection Correction for Two-Way Fixed Effects Estimation",
+    "Experiment": "Adapt the Heckman (1979) two-step procedure for the TWFE setting. Model the probability of administrative observation as a function of covariates and time. Include the inverse Mills ratio in the outcome equation. Test whether this corrects bias across DGPs and assess sensitivity to selection equation specification.",
+    "Interestingness": 8,
+    "Feasibility": 7,
+    "Novelty": 7
+  },
+  {
+    "Name": "manski_bounds_did",
+    "Title": "Manski Worst-Case Bounds for DiD Under Unknown Administrative Selection",
+    "Experiment": "Implement Manski (1990)-style worst-case bounds for the DiD estimand when some units are unobserved due to administrative selection. Derive the identified set under (1) no assumptions, (2) bounded outcomes, (3) monotone selection, (4) mean independence. Compare bound widths across DGPs.",
+    "Interestingness": 8,
+    "Feasibility": 7,
+    "Novelty": 7
+  },
+  {
+    "Name": "survivor_bias_quantification",
+    "Title": "Quantifying Survivor Bias in DiD: A Decomposition of Composition vs. Treatment Effects",
+    "Experiment": "For the endogenous exit DGP, decompose the total bias into (1) direct treatment effect on survivors, (2) selection effect from differential exit. Develop an estimator that separates these components under different assumptions. Show how survivor bias varies with exit hazard parameters.",
+    "Interestingness": 8,
+    "Feasibility": 8,
+    "Novelty": 7
+  },
+  {
+    "Name": "ml_selection_detection",
+    "Title": "Machine Learning Diagnostics for Detecting Administrative Selection in Panel Data",
+    "Experiment": "Train ML models (random forest, gradient boosting) to predict entry/exit from administrative observation using pre-treatment covariates. If prediction accuracy differs between treated and control, flag potential selection issues. Develop a test statistic based on prediction AUC differential. Test detection power across DGPs.",
+    "Interestingness": 8,
+    "Feasibility": 8,
+    "Novelty": 7
+  },
+  {
+    "Name": "staggered_endogenous_timing",
+    "Title": "Staggered Treatment Adoption with Endogenous Timing and Administrative Selection",
+    "Experiment": "Extend the framework to staggered treatment timing where (1) units choose when to adopt based on potential outcomes, and (2) treatment affects subsequent observation probability. Show how both Sun-Abraham and Callaway-Sant'Anna estimators are biased. Propose a correction combining their methods with selection adjustment.",
+    "Interestingness": 9,
+    "Feasibility": 6,
+    "Novelty": 8
+  },
+  {
+    "Name": "synthetic_control_composition",
+    "Title": "Synthetic Control Methods Under Administrative Population Instability",
+    "Experiment": "Adapt the framework to evaluate Abadie-Diamond-Hainmueller (2010) synthetic control methods when the donor pool composition changes over time. Create DGPs where potential donors enter/exit the administrative frame. Assess whether SCM is more or less robust than DiD to composition effects and develop composition-adjusted weights.",
+    "Interestingness": 8,
+    "Feasibility": 7,
+    "Novelty": 8
+  },
+  {
+    "Name": "external_validity_bounds",
+    "Title": "Transportability Bounds: From Administrative Population to Policy-Relevant Target",
+    "Experiment": "Apply the Bareinboim-Pearl (2016) transportability framework to bound the treatment effect in a target population when we only observe the administrative population. Define selection diagrams for common administrative data structures. Derive transportability formulas and test bound informativeness.",
+    "Interestingness": 9,
+    "Feasibility": 6,
+    "Novelty": 9
+  }
+]
