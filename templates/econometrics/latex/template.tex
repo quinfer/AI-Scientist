@@ -38,6 +38,7 @@
   year={2024}
 }
 
+% === CAUSAL INFERENCE FOUNDATIONS ===
 @book{angrist2009mostly,
   title={Mostly Harmless Econometrics: An Empiricist's Companion},
   author={Angrist, Joshua D and Pischke, J{\"o}rn-Steffen},
@@ -56,6 +57,7 @@
   title={Causality: Models, Reasoning, and Inference},
   author={Pearl, Judea},
   year={2009},
+  edition={2nd},
   publisher={Cambridge University Press}
 }
 
@@ -69,6 +71,17 @@
   year={1974}
 }
 
+@article{holland1986statistics,
+  title={Statistics and Causal Inference},
+  author={Holland, Paul W},
+  journal={Journal of the American Statistical Association},
+  volume={81},
+  number={396},
+  pages={945--960},
+  year={1986}
+}
+
+% === DIFFERENCE-IN-DIFFERENCES ===
 @article{callaway2021difference,
   title={Difference-in-Differences with Multiple Time Periods},
   author={Callaway, Brantly and Sant'Anna, Pedro HC},
@@ -109,57 +122,7 @@
   year={2021}
 }
 
-@article{abadie2010synthetic,
-  title={Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California's Tobacco Control Program},
-  author={Abadie, Alberto and Diamond, Alexis and Hainmueller, Jens},
-  journal={Journal of the American Statistical Association},
-  volume={105},
-  number={490},
-  pages={493--505},
-  year={2010}
-}
-
-@article{manski1990nonparametric,
-  title={Nonparametric Bounds on Treatment Effects},
-  author={Manski, Charles F},
-  journal={American Economic Review},
-  volume={80},
-  number={2},
-  pages={319--323},
-  year={1990}
-}
-
-@article{lee2009training,
-  title={Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects},
-  author={Lee, David S},
-  journal={Review of Economic Studies},
-  volume={76},
-  number={3},
-  pages={1071--1102},
-  year={2009}
-}
-
-@article{heckman1979sample,
-  title={Sample Selection Bias as a Specification Error},
-  author={Heckman, James J},
-  journal={Econometrica},
-  volume={47},
-  number={1},
-  pages={153--161},
-  year={1979}
-}
-
-@article{athey2017state,
-  title={The State of Applied Econometrics: Causality and Policy Evaluation},
-  author={Athey, Susan and Imbens, Guido W},
-  journal={Journal of Economic Perspectives},
-  volume={31},
-  number={2},
-  pages={3--32},
-  year={2017}
-}
-
-@article{roth2023s,
+@article{roth2023whats,
   title={What's Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature},
   author={Roth, Jonathan and Sant'Anna, Pedro HC and Bilinski, Alyssa and Poe, John},
   journal={Journal of Econometrics},
@@ -167,6 +130,13 @@
   number={2},
   pages={2218--2244},
   year={2023}
+}
+
+@article{borusyak2024revisiting,
+  title={Revisiting Event Study Designs: Robust and Efficient Estimation},
+  author={Borusyak, Kirill and Jaravel, Xavier and Spiess, Jann},
+  journal={Review of Economic Studies},
+  year={2024}
 }
 
 @article{card1994minimum,
@@ -189,13 +159,86 @@
   year={2004}
 }
 
-@article{borusyak2024revisiting,
-  title={Revisiting Event Study Designs: Robust and Efficient Estimation},
-  author={Borusyak, Kirill and Jaravel, Xavier and Spiess, Jann},
+@article{abadie2005semiparametric,
+  title={Semiparametric Difference-in-Differences Estimators},
+  author={Abadie, Alberto},
   journal={Review of Economic Studies},
-  year={2024}
+  volume={72},
+  number={1},
+  pages={1--19},
+  year={2005}
 }
 
+% === SELECTION BIAS ===
+@article{heckman1979sample,
+  title={Sample Selection Bias as a Specification Error},
+  author={Heckman, James J},
+  journal={Econometrica},
+  volume={47},
+  number={1},
+  pages={153--161},
+  year={1979}
+}
+
+@article{manski1990nonparametric,
+  title={Nonparametric Bounds on Treatment Effects},
+  author={Manski, Charles F},
+  journal={American Economic Review},
+  volume={80},
+  number={2},
+  pages={319--323},
+  year={1990}
+}
+
+@book{manski2003partial,
+  title={Partial Identification of Probability Distributions},
+  author={Manski, Charles F},
+  year={2003},
+  publisher={Springer}
+}
+
+@article{lee2009training,
+  title={Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects},
+  author={Lee, David S},
+  journal={Review of Economic Studies},
+  volume={76},
+  number={3},
+  pages={1071--1102},
+  year={2009}
+}
+
+@article{horowitz2000nonparametric,
+  title={Nonparametric Analysis of Randomized Experiments with Missing Covariate and Outcome Data},
+  author={Horowitz, Joel L and Manski, Charles F},
+  journal={Journal of the American Statistical Association},
+  volume={95},
+  number={449},
+  pages={77--84},
+  year={2000}
+}
+
+@article{fitzgerald1998analysis,
+  title={An Analysis of Sample Attrition in Panel Data: The Michigan Panel Study of Income Dynamics},
+  author={Fitzgerald, John and Gottschalk, Peter and Moffitt, Robert},
+  journal={Journal of Human Resources},
+  volume={33},
+  number={2},
+  pages={251--299},
+  year={1998}
+}
+
+% === SYNTHETIC CONTROL ===
+@article{abadie2010synthetic,
+  title={Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California's Tobacco Control Program},
+  author={Abadie, Alberto and Diamond, Alexis and Hainmueller, Jens},
+  journal={Journal of the American Statistical Association},
+  volume={105},
+  number={490},
+  pages={493--505},
+  year={2010}
+}
+
+% === EXTERNAL VALIDITY AND TRANSPORTABILITY ===
 @article{stuart2011use,
   title={The Use of Propensity Scores to Assess the Generalizability of Results from Randomized Trials},
   author={Stuart, Elizabeth A and Cole, Stephen R and Bradshaw, Catherine P and Leaf, Philip J},
@@ -203,6 +246,76 @@
   volume={174},
   number={2},
   pages={369--386},
+  year={2011}
+}
+
+@article{bareinboim2016causal,
+  title={Causal Inference and the Data-Fusion Problem},
+  author={Bareinboim, Elias and Pearl, Judea},
+  journal={Proceedings of the National Academy of Sciences},
+  volume={113},
+  number={27},
+  pages={7345--7352},
+  year={2016}
+}
+
+@article{deaton2018understanding,
+  title={Understanding and Misunderstanding Randomized Controlled Trials},
+  author={Deaton, Angus and Cartwright, Nancy},
+  journal={Social Science \& Medicine},
+  volume={210},
+  pages={2--21},
+  year={2018}
+}
+
+@article{athey2017state,
+  title={The State of Applied Econometrics: Causality and Policy Evaluation},
+  author={Athey, Susan and Imbens, Guido W},
+  journal={Journal of Economic Perspectives},
+  volume={31},
+  number={2},
+  pages={3--32},
+  year={2017}
+}
+
+% === PARTIAL IDENTIFICATION ===
+@article{imbens2004confidence,
+  title={Confidence Intervals for Partially Identified Parameters},
+  author={Imbens, Guido W and Manski, Charles F},
+  journal={Econometrica},
+  volume={72},
+  number={6},
+  pages={1845--1857},
+  year={2004}
+}
+
+@article{tamer2010partial,
+  title={Partial Identification in Econometrics},
+  author={Tamer, Elie},
+  journal={Annual Review of Economics},
+  volume={2},
+  number={1},
+  pages={167--195},
+  year={2010}
+}
+
+% === ADMINISTRATIVE DATA ===
+@article{einav2014economics,
+  title={Economics in the Age of Big Data},
+  author={Einav, Liran and Levin, Jonathan},
+  journal={Science},
+  volume={346},
+  number={6210},
+  year={2014}
+}
+
+@article{chetty2011adjustment,
+  title={Adjustment Costs, Firm Responses, and Micro vs. Macro Labor Supply Elasticities: Evidence from Danish Tax Records},
+  author={Chetty, Raj and Friedman, John N and Olsen, Tore and Pistaferri, Luigi},
+  journal={Quarterly Journal of Economics},
+  volume={126},
+  number={2},
+  pages={749--804},
   year={2011}
 }
 
@@ -253,6 +366,13 @@ INTRO HERE
 \label{sec:related}
 RELATED WORK HERE
 
+% Key areas to cover:
+% - Causal inference foundations (Rubin, Pearl, Imbens)
+% - DiD methodology and recent advances
+% - Selection bias literature
+% - External validity and transportability
+% - Administrative data in economics
+
 \section{Background}
 \label{sec:background}
 BACKGROUND HERE
@@ -260,23 +380,38 @@ BACKGROUND HERE
 \subsection{Potential Outcomes and Causal Inference}
 % Introduce the Rubin causal model / potential outcomes framework
 % Define ATE, ATT, and discuss identification assumptions
+% Key refs: \cite{rubin1974estimating}, \cite{imbens2015causal}
 
 \subsection{Difference-in-Differences Estimation}
 % Present the canonical DiD setup
 % Discuss parallel trends assumption
 % Two-way fixed effects specification
+% Key refs: \cite{angrist2009mostly}, \cite{bertrand2004much}
+
+\subsection{Recent Advances in DiD Methodology}
+% Heterogeneous treatment effects
+% Staggered adoption
+% Key refs: \cite{goodman2021difference}, \cite{callaway2021difference}, \cite{dechaisemartin2020two}
 
 \subsection{Administrative Data and Population Inference}
 % Distinguish between finite population and super-population inference
 % Define administrative completeness vs. population validity
+% Key refs: \cite{einav2014economics}, \cite{athey2017state}
 
 \section{Method}
 \label{sec:method}
 METHOD HERE
 
+\subsection{Conceptual Framework}
+% Distinguish administrative completeness from causal identification
+% Selection into administrative observation as a DAG
+
 \subsection{Data Generating Processes}
 % Describe the various DGPs implemented
 % Explain the selection mechanisms
+
+\subsection{Estimators}
+% TWFE, simple DiD, balanced panel DiD
 
 \subsection{Diagnostic Tools}
 % Present the diagnostic tests developed
@@ -305,6 +440,12 @@ RESULTS HERE
     \caption{PLEASE FILL IN CAPTION HERE}
     \label{fig:first_figure}
 \end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+% Implications for applied research
+% Recommendations for practitioners
+% Limitations
 
 \section{Conclusions and Future Work}
 \label{sec:conclusion}

@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "description": "Canonical literature for Administrative Completeness and Causal Inference research",
+    "last_updated": "2024",
+    "categories": [
+      "causal_inference_foundations",
+      "did_methodology", 
+      "selection_bias",
+      "administrative_data",
+      "recent_did_advances",
+      "external_validity",
+      "partial_identification"
+    ]
+  },
+  
+  "causal_inference_foundations": {
+    "description": "Foundational frameworks for causal inference that establish the theoretical basis for understanding why administrative completeness differs from population validity",
+    "papers": [
+      {
+        "citation": "Rubin (1974)",
+        "title": "Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies",
+        "journal": "Journal of Educational Psychology",
+        "key_concepts": ["potential outcomes", "counterfactuals", "assignment mechanism", "SUTVA"],
+        "relevance": "Establishes that causal inference requires reasoning about unobserved potential outcomes, not just observed data. Administrative completeness provides observed outcomes but says nothing about the counterfactual structure.",
+        "key_quote": "The fundamental problem of causal inference is that we can only observe one potential outcome for each unit."
+      },
+      {
+        "citation": "Pearl (2009)",
+        "title": "Causality: Models, Reasoning, and Inference",
+        "journal": "Cambridge University Press",
+        "key_concepts": ["DAGs", "do-calculus", "d-separation", "confounding", "selection bias"],
+        "relevance": "Provides graphical framework showing how selection into administrative observation can be represented as a collider or confounder, fundamentally altering identification.",
+        "key_quote": "Conditioning on a collider opens a spurious path between its parents."
+      },
+      {
+        "citation": "Imbens and Rubin (2015)",
+        "title": "Causal Inference for Statistics, Social, and Biomedical Sciences",
+        "journal": "Cambridge University Press",
+        "key_concepts": ["assignment mechanism", "unconfoundedness", "overlap", "estimands"],
+        "relevance": "Textbook treatment emphasizing that valid causal inference requires explicit assumptions about assignment mechanism - administrative completeness does not validate these assumptions.",
+        "key_quote": "The assignment mechanism is the probabilistic rule that determines which units receive which treatments."
+      },
+      {
+        "citation": "Holland (1986)",
+        "title": "Statistics and Causal Inference",
+        "journal": "Journal of the American Statistical Association",
+        "key_concepts": ["fundamental problem of causal inference", "unit homogeneity", "temporal stability"],
+        "relevance": "Classic exposition of why causal inference is fundamentally different from descriptive statistics - having 'all the data' doesn't solve the identification problem.",
+        "key_quote": "No causation without manipulation."
+      }
+    ]
+  },
+
+  "did_methodology": {
+    "description": "Core difference-in-differences methodology papers establishing the canonical approach and its assumptions",
+    "papers": [
+      {
+        "citation": "Card and Krueger (1994)",
+        "title": "Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania",
+        "journal": "American Economic Review",
+        "key_concepts": ["natural experiment", "parallel trends", "difference-in-differences"],
+        "relevance": "Canonical DiD application. Note that even this foundational paper faced criticism about selection of establishments into the sample.",
+        "key_quote": "We compare employment changes at stores in New Jersey, where the minimum wage rose, to changes at stores in Pennsylvania, where the minimum wage was constant."
+      },
+      {
+        "citation": "Bertrand, Duflo, and Mullainathan (2004)",
+        "title": "How Much Should We Trust Differences-in-Differences Estimates?",
+        "journal": "Quarterly Journal of Economics",
+        "key_concepts": ["serial correlation", "inference", "clustering", "placebo tests"],
+        "relevance": "Demonstrates that even with 'complete' state-level data, inference can be severely biased. Administrative completeness doesn't solve inference problems.",
+        "key_quote": "Most papers that employ DiD estimation do not adequately address the potential for serial correlation."
+      },
+      {
+        "citation": "Angrist and Pischke (2009)",
+        "title": "Mostly Harmless Econometrics",
+        "journal": "Princeton University Press",
+        "key_concepts": ["TWFE", "regression DD", "common trends", "event studies"],
+        "relevance": "Textbook treatment of DiD. Notably discusses selection but often in context of treatment assignment, not sample composition.",
+        "key_quote": "The key to the DD strategy is the assumption of common trends."
+      },
+      {
+        "citation": "Abadie (2005)",
+        "title": "Semiparametric Difference-in-Differences Estimators",
+        "journal": "Review of Economic Studies",
+        "key_concepts": ["propensity score", "reweighting", "conditional parallel trends"],
+        "relevance": "Shows DiD can be combined with propensity scores - but this addresses treatment selection, not administrative selection.",
+        "key_quote": "We propose semiparametric difference-in-differences estimators that relax the assumption that the potential outcomes conditional on covariates have parallel trends."
+      }
+    ]
+  },
+
+  "selection_bias": {
+    "description": "Literature on sample selection, attrition, and non-random observation - directly relevant to administrative data issues",
+    "papers": [
+      {
+        "citation": "Heckman (1979)",
+        "title": "Sample Selection Bias as a Specification Error",
+        "journal": "Econometrica",
+        "key_concepts": ["selection equation", "inverse Mills ratio", "two-step estimator", "exclusion restriction"],
+        "relevance": "Foundational paper on selection bias. Administrative data selection is a form of sample selection that this framework addresses.",
+        "key_quote": "Sample selection bias may arise in practice for two reasons... as a result of self-selection by the individuals being studied or as a result of sample design decisions."
+      },
+      {
+        "citation": "Manski (1990)",
+        "title": "Nonparametric Bounds on Treatment Effects",
+        "journal": "American Economic Review",
+        "key_concepts": ["partial identification", "worst-case bounds", "selection assumptions"],
+        "relevance": "Shows that without assumptions, selection creates identification problems that can only be bounded, not point-identified.",
+        "key_quote": "In the absence of prior information on the selection process, the outcome distributions of treated and untreated persons identify only an interval of possible values for the mean treatment effect."
+      },
+      {
+        "citation": "Lee (2009)",
+        "title": "Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects",
+        "journal": "Review of Economic Studies",
+        "key_concepts": ["trimming bounds", "monotonicity", "principal stratification"],
+        "relevance": "Provides bounds approach for when treatment affects sample selection - directly applicable to administrative exit.",
+        "key_quote": "When treatment affects the probability of sample selection, we cannot point-identify the treatment effect without strong assumptions."
+      },
+      {
+        "citation": "Horowitz and Manski (2000)",
+        "title": "Nonparametric Analysis of Randomized Experiments with Missing Covariate and Outcome Data",
+        "journal": "Journal of the American Statistical Association",
+        "key_concepts": ["missing data", "bounds", "MAR vs MNAR"],
+        "relevance": "Framework for missing data that applies to administrative non-observation.",
+        "key_quote": "Missing data problems arise because the sampling process yields incomplete information about the population of interest."
+      },
+      {
+        "citation": "Fitzgerald, Gottschalk, and Moffitt (1998)",
+        "title": "An Analysis of Sample Attrition in Panel Data",
+        "journal": "Journal of Human Resources",
+        "key_concepts": ["attrition", "panel data", "weighting", "selection on observables"],
+        "relevance": "Empirical analysis of panel attrition - relevant to understanding how administrative populations change over time.",
+        "key_quote": "We test whether attrition is ignorable or whether it introduces bias into longitudinal estimates."
+      }
+    ]
+  },
+
+  "administrative_data": {
+    "description": "Papers specifically addressing issues with administrative data in economic research",
+    "papers": [
+      {
+        "citation": "Chetty et al. (2011)",
+        "title": "Adjustment Costs, Firm Responses, and Micro vs. Macro Labor Supply Elasticities",
+        "journal": "Quarterly Journal of Economics",
+        "key_concepts": ["administrative tax data", "bunching", "population data"],
+        "relevance": "Influential paper using 'population' tax data. Illustrates both strengths and implicit assumptions about what the administrative boundary captures.",
+        "key_quote": "We use population tax records..."
+      },
+      {
+        "citation": "Card, Chetty, Feldstein, and Saez (2010)",
+        "title": "Expanding Access to Administrative Data for Research in the United States",
+        "journal": "NSF White Paper",
+        "key_concepts": ["data access", "privacy", "research infrastructure"],
+        "relevance": "Discusses benefits of administrative data but also acknowledges limitations regarding coverage and scope.",
+        "key_quote": "Administrative data offer many advantages over survey data, including larger sample sizes, lower costs, and reduced measurement error."
+      },
+      {
+        "citation": "Einav and Levin (2014)",
+        "title": "Economics in the Age of Big Data",
+        "journal": "Science",
+        "key_concepts": ["big data", "administrative records", "selection", "external validity"],
+        "relevance": "Discusses how administrative data, despite size, may not represent populations of interest for causal questions.",
+        "key_quote": "Big data is not a substitute for understanding the data generating process."
+      },
+      {
+        "citation": "Currie and Schwandt (2016)",
+        "title": "Mortality Inequality: The Good News from a County-Level Approach",
+        "journal": "Journal of Economic Perspectives",
+        "key_concepts": ["vital statistics", "administrative mortality data", "geographic variation"],
+        "relevance": "Uses 'complete' mortality records but acknowledges composition effects from migration.",
+        "key_quote": "We use vital statistics data that cover the universe of deaths in the United States."
+      }
+    ]
+  },
+
+  "recent_did_advances": {
+    "description": "Recent methodological advances in DiD that address heterogeneity but often assume stable composition",
+    "papers": [
+      {
+        "citation": "Goodman-Bacon (2021)",
+        "title": "Difference-in-Differences with Variation in Treatment Timing",
+        "journal": "Journal of Econometrics",
+        "key_concepts": ["decomposition", "forbidden comparisons", "heterogeneous effects", "timing variation"],
+        "relevance": "Shows TWFE decomposes into multiple 2x2 comparisons - but assumes balanced panel or random attrition.",
+        "key_quote": "I show that the two-way fixed effects estimand equals a weighted average of all possible two-group/two-period difference-in-differences estimators."
+      },
+      {
+        "citation": "Callaway and Sant'Anna (2021)",
+        "title": "Difference-in-Differences with Multiple Time Periods",
+        "journal": "Journal of Econometrics", 
+        "key_concepts": ["group-time ATT", "aggregation", "never-treated comparison", "not-yet-treated"],
+        "relevance": "Develops robust DiD methods but assumes 'random sampling' - doesn't address administrative selection.",
+        "key_quote": "We consider identification, estimation, and inference for the average treatment effect on the treated in panel data settings."
+      },
+      {
+        "citation": "de Chaisemartin and D'Haultfoeuille (2020)",
+        "title": "Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects",
+        "journal": "American Economic Review",
+        "key_concepts": ["negative weights", "heterogeneous effects", "sign reversal"],
+        "relevance": "Shows TWFE can have wrong sign - but this is separate from composition bias.",
+        "key_quote": "We show that the FE estimator is a weighted sum of treatment effects, but some weights may be negative."
+      },
+      {
+        "citation": "Sun and Abraham (2021)",
+        "title": "Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects",
+        "journal": "Journal of Econometrics",
+        "key_concepts": ["event study", "interaction-weighted", "cohort-specific effects"],
+        "relevance": "Addresses heterogeneity but assumes researchers observe all relevant units.",
+        "key_quote": "We propose a new estimator that is robust to treatment effect heterogeneity."
+      },
+      {
+        "citation": "Roth, Sant'Anna, Bilinski, and Poe (2023)",
+        "title": "What's Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature",
+        "journal": "Journal of Econometrics",
+        "key_concepts": ["pre-trends", "parallel trends testing", "sensitivity analysis", "honest inference"],
+        "relevance": "Comprehensive review of DiD advances. Section on 'Threats to Identification' discusses selection but focuses on treatment, not observation.",
+        "key_quote": "We synthesize the recent econometrics literature on difference-in-differences designs."
+      },
+      {
+        "citation": "Borusyak, Jaravel, and Spiess (2024)",
+        "title": "Revisiting Event Study Designs: Robust and Efficient Estimation",
+        "journal": "Review of Economic Studies",
+        "key_concepts": ["imputation estimator", "efficiency", "pretrends"],
+        "relevance": "Efficient DiD estimation but assumes complete observation of the relevant sample.",
+        "key_quote": "We propose an estimator based on imputation that is robust to heterogeneous treatment effects."
+      }
+    ]
+  },
+
+  "external_validity": {
+    "description": "Literature on external validity and transportability - relevant to understanding what population administrative data represent",
+    "papers": [
+      {
+        "citation": "Stuart et al. (2011)",
+        "title": "The Use of Propensity Scores to Assess the Generalizability of Results from Randomized Trials",
+        "journal": "Journal of the Royal Statistical Society: Series A",
+        "key_concepts": ["generalizability", "transportability", "target population", "weighting"],
+        "relevance": "Framework for assessing whether results from one sample apply to a target population - directly relevant to administrative data.",
+        "key_quote": "We develop a framework for assessing the extent to which treatment effects estimated from a randomized trial may be expected to generalize to a target population."
+      },
+      {
+        "citation": "Bareinboim and Pearl (2016)",
+        "title": "Causal Inference and the Data-Fusion Problem",
+        "journal": "Proceedings of the National Academy of Sciences",
+        "key_concepts": ["transportability", "selection diagrams", "external validity", "data fusion"],
+        "relevance": "Formal framework for when and how results transport across populations - applicable to administrative vs. target population.",
+        "key_quote": "We describe a methodology for deciding when and how causal effects can be inferred from multiple studies."
+      },
+      {
+        "citation": "Deaton and Cartwright (2018)",
+        "title": "Understanding and Misunderstanding Randomized Controlled Trials",
+        "journal": "Social Science & Medicine",
+        "key_concepts": ["external validity", "mechanisms", "heterogeneity", "policy relevance"],
+        "relevance": "Critique of RCT emphasis on internal validity while neglecting external validity - applies equally to 'complete' administrative data.",
+        "key_quote": "RCTs do not have any unique status as providers of evidence about effectiveness of treatments."
+      },
+      {
+        "citation": "Athey and Imbens (2017)",
+        "title": "The State of Applied Econometrics: Causality and Policy Evaluation",
+        "journal": "Journal of Economic Perspectives",
+        "key_concepts": ["program evaluation", "policy relevance", "external validity", "heterogeneity"],
+        "relevance": "Review noting the gap between estimated effects and policy-relevant parameters.",
+        "key_quote": "Even if we have credibly estimated the effect of a program on a particular population, there remains the question of how relevant that effect is for the population of interest."
+      }
+    ]
+  },
+
+  "partial_identification": {
+    "description": "Literature on partial identification and bounds - tools for handling selection without strong assumptions",
+    "papers": [
+      {
+        "citation": "Manski (2003)",
+        "title": "Partial Identification of Probability Distributions",
+        "journal": "Springer",
+        "key_concepts": ["partial identification", "identification regions", "set estimation"],
+        "relevance": "Comprehensive treatment of partial identification - the appropriate framework when administrative selection violates point identification.",
+        "key_quote": "Researchers sometimes can credibly identify features of probability distributions, but not the distributions themselves."
+      },
+      {
+        "citation": "Tamer (2010)",
+        "title": "Partial Identification in Econometrics",
+        "journal": "Annual Review of Economics",
+        "key_concepts": ["set identification", "inference", "moment inequalities"],
+        "relevance": "Review of partial identification methods applicable to selection problems.",
+        "key_quote": "Partial identification involves characterizing the set of parameter values consistent with the maintained assumptions."
+      },
+      {
+        "citation": "Imbens and Manski (2004)",
+        "title": "Confidence Intervals for Partially Identified Parameters",
+        "journal": "Econometrica",
+        "key_concepts": ["confidence intervals", "set estimation", "coverage"],
+        "relevance": "Methods for inference on partially identified parameters - relevant when selection prevents point identification.",
+        "key_quote": "We construct confidence intervals for a parameter that is partially identified."
+      }
+    ]
+  },
+
+  "key_insights_for_ideation": {
+    "description": "Synthesized insights to guide research idea generation",
+    "insights": [
+      {
+        "insight": "The fundamental problem of causal inference is about unobserved counterfactuals, not observed sample size",
+        "implication": "Administrative 'completeness' addresses neither the counterfactual structure nor the assignment mechanism",
+        "research_directions": ["Develop diagnostics that assess counterfactual validity rather than sample completeness", "Create tools to bound treatment effects under administrative selection"]
+      },
+      {
+        "insight": "Selection into administrative observation can operate like a collider in DAG terms",
+        "implication": "Conditioning on being in the administrative data may induce spurious associations",
+        "research_directions": ["Apply Pearl's framework to model administrative selection", "Develop graphical criteria for when administrative selection biases DiD"]
+      },
+      {
+        "insight": "Recent DiD advances address treatment effect heterogeneity but generally assume stable/random sample composition",
+        "implication": "The literature has a gap in addressing composition-driven bias in otherwise robust estimators",
+        "research_directions": ["Extend Callaway-Sant'Anna to handle composition changes", "Develop Goodman-Bacon-style decomposition that accounts for entry/exit"]
+      },
+      {
+        "insight": "Partial identification provides tools for honest inference under selection",
+        "implication": "When point identification fails due to administrative selection, bounds may still be informative",
+        "research_directions": ["Derive bounds on DiD parameters under different selection mechanisms", "Develop Lee (2009)-style trimming bounds for panel settings"]
+      },
+      {
+        "insight": "External validity and transportability literature addresses when results generalize across populations",
+        "implication": "Administrative populations are one sample from a broader target population for causal claims",
+        "research_directions": ["Apply transportability formulas to administrative data settings", "Develop selection-diagram representations of common administrative data structures"]
+      },
+      {
+        "insight": "The 'complete administrative data' framing may itself encourage specification error by suggesting identification is automatic",
+        "implication": "Methodological guidance should emphasize that data completeness is distinct from identifying assumption validity",
+        "research_directions": ["Survey published papers for conflation of completeness and validity", "Develop reporting standards for administrative data papers"]
+      }
+    ]
+  }
+}
