@@ -1,0 +1,66 @@
+[
+  {
+    "Name": "dynamic_selection_heterogeneity",
+    "Title": "Dynamic Selection and Heterogeneous Treatment Effects: When Administrative Attrition Masks True Effect Distributions",
+    "Experiment": "Extend the endogenous exit DGP to allow for heterogeneous treatment effects. Implement a model where units with negative treatment effects are more likely to exit the administrative frame. Compare the TWFE estimate to the true ATE, ATT, and the 'survivor ATE'. Develop a bounds approach using worst-case assumptions about exiters.",
+    "Interestingness": 8,
+    "Feasibility": 7,
+    "Novelty": 7
+  },
+  {
+    "Name": "staggered_adoption_composition",
+    "Title": "Staggered Treatment Adoption with Endogenous Timing and Composition Effects",
+    "Experiment": "Implement staggered treatment timing where units endogenously choose when to adopt treatment based on their potential outcomes. Show how recent DiD advances (Callaway-Sant'Anna, Sun-Abraham, de Chaisemartin-D'Haultfoeuille) perform under this selection mechanism. Add diagnostics for detecting endogenous timing.",
+    "Interestingness": 9,
+    "Feasibility": 6,
+    "Novelty": 8
+  },
+  {
+    "Name": "parallel_trends_composition_confound",
+    "Title": "When Parallel Trends Tests Pass but Causal Inference Fails: Composition-Confounded Pre-Trends",
+    "Experiment": "Construct a DGP where the standard parallel trends test passes (pre-trends look parallel) but the estimated treatment effect is still biased due to composition changes that accelerate post-treatment. Demonstrate the inadequacy of standard pre-trend tests as validation for administrative data.",
+    "Interestingness": 9,
+    "Feasibility": 7,
+    "Novelty": 8
+  },
+  {
+    "Name": "machine_learning_selection_detection",
+    "Title": "Machine Learning Diagnostics for Detecting Administrative Selection in Panel Data",
+    "Experiment": "Develop an ML-based diagnostic that predicts entry/exit from administrative observation using pre-treatment covariates. If prediction accuracy is high for treated vs control groups, flag potential selection issues. Test on all DGPs and compare to simple composition stability tests.",
+    "Interestingness": 8,
+    "Feasibility": 8,
+    "Novelty": 7
+  },
+  {
+    "Name": "partial_identification_bounds",
+    "Title": "Partial Identification Bounds for Causal Effects Under Administrative Selection",
+    "Experiment": "Implement Manski-style bounds for the ATE when some units are unobserved due to administrative selection. Derive bounds under different assumptions: (1) worst-case, (2) monotone selection, (3) bounded outcome support. Compare bound widths across DGPs.",
+    "Interestingness": 8,
+    "Feasibility": 6,
+    "Novelty": 7
+  },
+  {
+    "Name": "synthetic_control_robustness",
+    "Title": "Synthetic Control Methods Under Administrative Population Instability",
+    "Experiment": "Adapt the framework to evaluate synthetic control methods when donor pool composition changes over time. Implement DGPs where potential donors enter/exit the administrative frame. Assess whether SCM is more or less robust than DiD to composition effects.",
+    "Interestingness": 8,
+    "Feasibility": 7,
+    "Novelty": 7
+  },
+  {
+    "Name": "registry_regime_changes",
+    "Title": "Identification Challenges from Administrative Regime Changes: When the Data Collection Process Is the Treatment",
+    "Experiment": "Model situations where changes in administrative data collection co-occur with policy changes (e.g., new reporting requirements enacted alongside policy reform). Show how this confounds treatment effect estimation and develop diagnostic tests.",
+    "Interestingness": 9,
+    "Feasibility": 7,
+    "Novelty": 8
+  },
+  {
+    "Name": "firm_formality_selection",
+    "Title": "Endogenous Formality and Causal Inference: A Simulation Study of Firm-Level Administrative Data",
+    "Experiment": "Create a DGP mimicking firm registry data where formalization decisions are endogenous to policy changes. Model firms choosing to formalize (enter administrative data) or informalize (exit) based on policy incentives. Estimate the bias in standard approaches and test corrective methods.",
+    "Interestingness": 8,
+    "Feasibility": 7,
+    "Novelty": 7
+  }
+]

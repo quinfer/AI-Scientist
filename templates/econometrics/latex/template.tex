@@ -1,0 +1,318 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2024_conference,times}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{titletoc}
+
+\usepackage{subcaption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{cleveref}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\plim}{plim}
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\graphicspath{{../}} % To reference your generated figures, see below.
+\begin{filecontents}{references.bib}
+@article{lu2024aiscientist,
+  title={The {AI} {S}cientist: Towards Fully Automated Open-Ended Scientific Discovery},
+  author={Lu, Chris and Lu, Cong and Lange, Robert Tjarko and Foerster, Jakob and Clune, Jeff and Ha, David},
+  journal={arXiv preprint arXiv:2408.06292},
+  year={2024}
+}
+
+@book{angrist2009mostly,
+  title={Mostly Harmless Econometrics: An Empiricist's Companion},
+  author={Angrist, Joshua D and Pischke, J{\"o}rn-Steffen},
+  year={2009},
+  publisher={Princeton University Press}
+}
+
+@book{imbens2015causal,
+  title={Causal Inference for Statistics, Social, and Biomedical Sciences: An Introduction},
+  author={Imbens, Guido W and Rubin, Donald B},
+  year={2015},
+  publisher={Cambridge University Press}
+}
+
+@book{pearl2009causality,
+  title={Causality: Models, Reasoning, and Inference},
+  author={Pearl, Judea},
+  year={2009},
+  publisher={Cambridge University Press}
+}
+
+@article{rubin1974estimating,
+  title={Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies},
+  author={Rubin, Donald B},
+  journal={Journal of Educational Psychology},
+  volume={66},
+  number={5},
+  pages={688--701},
+  year={1974}
+}
+
+@article{callaway2021difference,
+  title={Difference-in-Differences with Multiple Time Periods},
+  author={Callaway, Brantly and Sant'Anna, Pedro HC},
+  journal={Journal of Econometrics},
+  volume={225},
+  number={2},
+  pages={200--230},
+  year={2021}
+}
+
+@article{goodman2021difference,
+  title={Difference-in-Differences with Variation in Treatment Timing},
+  author={Goodman-Bacon, Andrew},
+  journal={Journal of Econometrics},
+  volume={225},
+  number={2},
+  pages={254--277},
+  year={2021}
+}
+
+@article{dechaisemartin2020two,
+  title={Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects},
+  author={{de Chaisemartin}, Cl{\'e}ment and D'Haultfoeuille, Xavier},
+  journal={American Economic Review},
+  volume={110},
+  number={9},
+  pages={2964--2996},
+  year={2020}
+}
+
+@article{sun2021estimating,
+  title={Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects},
+  author={Sun, Liyang and Abraham, Sarah},
+  journal={Journal of Econometrics},
+  volume={225},
+  number={2},
+  pages={175--199},
+  year={2021}
+}
+
+@article{abadie2010synthetic,
+  title={Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California's Tobacco Control Program},
+  author={Abadie, Alberto and Diamond, Alexis and Hainmueller, Jens},
+  journal={Journal of the American Statistical Association},
+  volume={105},
+  number={490},
+  pages={493--505},
+  year={2010}
+}
+
+@article{manski1990nonparametric,
+  title={Nonparametric Bounds on Treatment Effects},
+  author={Manski, Charles F},
+  journal={American Economic Review},
+  volume={80},
+  number={2},
+  pages={319--323},
+  year={1990}
+}
+
+@article{lee2009training,
+  title={Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects},
+  author={Lee, David S},
+  journal={Review of Economic Studies},
+  volume={76},
+  number={3},
+  pages={1071--1102},
+  year={2009}
+}
+
+@article{heckman1979sample,
+  title={Sample Selection Bias as a Specification Error},
+  author={Heckman, James J},
+  journal={Econometrica},
+  volume={47},
+  number={1},
+  pages={153--161},
+  year={1979}
+}
+
+@article{athey2017state,
+  title={The State of Applied Econometrics: Causality and Policy Evaluation},
+  author={Athey, Susan and Imbens, Guido W},
+  journal={Journal of Economic Perspectives},
+  volume={31},
+  number={2},
+  pages={3--32},
+  year={2017}
+}
+
+@article{roth2023s,
+  title={What's Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature},
+  author={Roth, Jonathan and Sant'Anna, Pedro HC and Bilinski, Alyssa and Poe, John},
+  journal={Journal of Econometrics},
+  volume={235},
+  number={2},
+  pages={2218--2244},
+  year={2023}
+}
+
+@article{card1994minimum,
+  title={Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania},
+  author={Card, David and Krueger, Alan B},
+  journal={American Economic Review},
+  volume={84},
+  number={4},
+  pages={772--793},
+  year={1994}
+}
+
+@article{bertrand2004much,
+  title={How Much Should We Trust Differences-in-Differences Estimates?},
+  author={Bertrand, Marianne and Duflo, Esther and Mullainathan, Sendhil},
+  journal={Quarterly Journal of Economics},
+  volume={119},
+  number={1},
+  pages={249--275},
+  year={2004}
+}
+
+@article{borusyak2024revisiting,
+  title={Revisiting Event Study Designs: Robust and Efficient Estimation},
+  author={Borusyak, Kirill and Jaravel, Xavier and Spiess, Jann},
+  journal={Review of Economic Studies},
+  year={2024}
+}
+
+@article{stuart2011use,
+  title={The Use of Propensity Scores to Assess the Generalizability of Results from Randomized Trials},
+  author={Stuart, Elizabeth A and Cole, Stephen R and Bradshaw, Catherine P and Leaf, Philip J},
+  journal={Journal of the Royal Statistical Society: Series A},
+  volume={174},
+  number={2},
+  pages={369--386},
+  year={2011}
+}
+
+@article{chetty2009salience,
+  title={Salience and Taxation: Theory and Evidence},
+  author={Chetty, Raj and Looney, Adam and Kroft, Kory},
+  journal={American Economic Review},
+  volume={99},
+  number={4},
+  pages={1145--1177},
+  year={2009}
+}
+
+@article{autor2003rise,
+  title={The Rise in the Disability Rolls and the Decline in Unemployment},
+  author={Autor, David H and Duggan, Mark G},
+  journal={Quarterly Journal of Economics},
+  volume={118},
+  number={1},
+  pages={157--206},
+  year={2003}
+}
+\end{filecontents}
+
+\title{TITLE HERE}
+
+\author{GPT-4o \& Claude\\
+Department of Economics\\
+University of LLMs\\
+}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+ABSTRACT HERE
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+INTRO HERE
+
+\section{Related Work}
+\label{sec:related}
+RELATED WORK HERE
+
+\section{Background}
+\label{sec:background}
+BACKGROUND HERE
+
+\subsection{Potential Outcomes and Causal Inference}
+% Introduce the Rubin causal model / potential outcomes framework
+% Define ATE, ATT, and discuss identification assumptions
+
+\subsection{Difference-in-Differences Estimation}
+% Present the canonical DiD setup
+% Discuss parallel trends assumption
+% Two-way fixed effects specification
+
+\subsection{Administrative Data and Population Inference}
+% Distinguish between finite population and super-population inference
+% Define administrative completeness vs. population validity
+
+\section{Method}
+\label{sec:method}
+METHOD HERE
+
+\subsection{Data Generating Processes}
+% Describe the various DGPs implemented
+% Explain the selection mechanisms
+
+\subsection{Diagnostic Tools}
+% Present the diagnostic tests developed
+% Composition stability, entry/exit analysis, etc.
+
+\section{Experimental Setup}
+\label{sec:experimental}
+EXPERIMENTAL SETUP HERE
+
+\section{Results}
+\label{sec:results}
+RESULTS HERE
+
+% EXAMPLE FIGURE: REPLACE AND ADD YOUR OWN FIGURES / CAPTIONS
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}{0.49\textwidth}
+        \includegraphics[width=\textwidth]{bias_comparison.png}
+        \label{fig:bias-comparison}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \includegraphics[width=\textwidth]{rmse_comparison.png}
+        \label{fig:rmse-comparison}
+    \end{subfigure}
+    \caption{PLEASE FILL IN CAPTION HERE}
+    \label{fig:first_figure}
+\end{figure}
+
+\section{Conclusions and Future Work}
+\label{sec:conclusion}
+CONCLUSIONS HERE
+
+This work was generated by \textsc{The AI Scientist} \citep{lu2024aiscientist}.
+
+\bibliographystyle{iclr2024_conference}
+\bibliography{references}
+
+\end{document}
